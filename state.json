@@ -119,10 +119,10 @@
       "name": "Cancelamento",
       "dir": "docs/features/F6-cancelamento",
       "wave": "W6",
-      "status": "in_evaluation",
+      "status": "done",
       "branch": "feat/F6-cancelamento",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/10",
+      "latestReport": "docs/features/F6-cancelamento/reports/2026-12-01-1450-aaa4cbf.md"
     }
   }
 }
