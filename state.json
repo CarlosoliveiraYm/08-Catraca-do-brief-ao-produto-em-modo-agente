@@ -83,10 +83,10 @@
       "name": "Vitrine, compra e gateway",
       "dir": "docs/features/F3-vitrine-compra",
       "wave": "W3",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F3-vitrine-compra",
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/3",
+      "latestReport": "docs/features/F3-vitrine-compra/reports/2026-12-01-1224-fbf3b70.md"
     },
     "F4": {
       "name": "API de parceiros",
