@@ -110,8 +110,8 @@
       "name": "Painel",
       "dir": "docs/features/F7-painel",
       "wave": "W5",
-      "status": "planned",
-      "branch": null,
+      "status": "in_evaluation",
+      "branch": "feat/F7-painel",
       "pr": null,
       "latestReport": null
     },
