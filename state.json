@@ -65,10 +65,10 @@
       "name": "Fundação e contas",
       "dir": "docs/features/F1-fundacao-contas",
       "wave": "W1",
-      "status": "in_evaluation",
+      "status": "needs_fix",
       "branch": "feat/F1-fundacao-contas",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F1-fundacao-contas/reports/2026-12-01-1149-af3b3f5.md"
     },
     "F2": {
       "name": "Eventos do organizador",
