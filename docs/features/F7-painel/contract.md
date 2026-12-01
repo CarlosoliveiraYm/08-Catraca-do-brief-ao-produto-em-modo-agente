@@ -30,8 +30,9 @@ conforme `docs/evaluation.md`.
     -H "Content-Type: application/json" -d "{\"buyerEmail\":\"painel@example.com\",\"cardNumber\":\"$2\"}"; }
   field() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[process.argv[1]]))' "$1"; }
   checkin() { curl -s -o /dev/null -b a.jar -X POST "$WEB/api/organizer/events/$1/checkin" --data-urlencode "code=$2"; }
-  # painel <eventId>: as seis linhas do painel
-  painel() { curl -s -b a.jar "$WEB/organizer/events/$1" | grep -oE '(Confirmados|Pendentes|Check-ins|Vagas disponíveis|Estornados): [0-9]+|Receita: R\$ [0-9.]+,[0-9]{2}'; }
+  # painel <eventId>: as seis linhas do painel, sem repetição (o Next.js repete o texto da página
+  # no payload RSC embutido num <script>, então cada linha aparece 2x no HTML bruto)
+  painel() { curl -s -b a.jar "$WEB/organizer/events/$1" | grep -oE '(Confirmados|Pendentes|Check-ins|Vagas disponíveis|Estornados): [0-9]+|Receita: R\$ [0-9.]+,[0-9]{2}' | awk '!seen[$0]++'; }
   login a.jar organizador.a@catraca.dev; login b.jar organizador.b@catraca.dev; login p.jar participante@catraca.dev
   ```
 
@@ -39,7 +40,7 @@ conforme `docs/evaluation.md`.
 
 ### C-01 — O painel está na página de gestão, com os seis números (AC-F7-01, XC-F2-F7-01)
 `E=$(create a.jar "Painel C01" 2 "100,00"); publish a.jar $E; painel $E` → exatamente estas seis
-linhas: `Confirmados: 0`, `Pendentes: 0`, `Check-ins: 0`, `Vagas disponíveis: 2`,
+linhas distintas, nesta ordem: `Confirmados: 0`, `Pendentes: 0`, `Check-ins: 0`, `Vagas disponíveis: 2`,
 `Receita: R$ 0,00` e `Estornados: 0`. O HTML contém `id="painel"`.
 
 ### C-02 — Vendas da vitrine e da API, pendência, recusa e preço vigente (AC-F7-01, AC-F7-02, XC-F3-F7-01, XC-F4-F7-01)
