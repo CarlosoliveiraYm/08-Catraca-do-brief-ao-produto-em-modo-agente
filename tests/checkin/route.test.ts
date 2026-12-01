@@ -10,6 +10,7 @@ vi.mock("next/headers", () => ({
 
 import { POST } from "@/app/api/organizer/events/[id]/checkin/route";
 import { createSession } from "@/lib/auth/service";
+import { findCheckinAttempt } from "@/lib/checkin/attempts";
 import { resetData, testPool } from "../helpers/db";
 import { insertEvent, insertTicket, ORG_A, ORG_B, PARTICIPANT } from "../helpers/fixtures";
 import { teardownAll } from "../helpers/teardown";
@@ -61,14 +62,49 @@ describe("F5 POST /api/organizer/events/{id}/checkin", () => {
     expect((await post(ORG_A, "evt_naoexiste", "ABCDEFGH")).status).toBe(404);
   });
 
-  it("AC-F5-05 o dono faz o check-in: 303 para a página com checkin=ok e o código normalizado", async () => {
+  it("AC-F5-05 o dono faz o check-in: 303 para a página com checkin=ok e a tentativa gravada", async () => {
     const e = await insertEvent({ status: "published", organizerId: ORG_A });
     const t = await confirmedTicket(e);
     const res = await post(ORG_A, e, `  ${t.code.toLowerCase()} `);
     expect(res.status).toBe(303);
-    expect(res.headers.get("location")).toBe(`/organizer/events/${e}?checkin=ok&code=${t.code}`);
+    const loc = new URL(res.headers.get("location")!, "http://x");
+    expect(loc.pathname).toBe(`/organizer/events/${e}`);
+    expect(loc.searchParams.get("checkin")).toBe("ok");
     expect(await checkedInAt(t.id)).not.toBeNull();
-    const again = await post(ORG_A, e, t.code);
-    expect(again.headers.get("location")).toBe(`/organizer/events/${e}?checkin=already_used&code=${t.code}`);
+    const attempt = await findCheckinAttempt(loc.searchParams.get("attempt"), e, ORG_A);
+    expect(attempt).toMatchObject({ result: "ok", code: t.code }); // código normalizado
+    const again = new URL((await post(ORG_A, e, t.code)).headers.get("location")!, "http://x");
+    expect(again.searchParams.get("checkin")).toBe("already_used");
+    expect(await findCheckinAttempt(again.searchParams.get("attempt"), e, ORG_A)).toMatchObject({ result: "already_used" });
+  });
+
+  it("AC-F5-08 a tentativa só é encontrada pelo id certo, no mesmo evento e pelo mesmo organizador", async () => {
+    const e = await insertEvent({ status: "published", organizerId: ORG_A });
+    const other = await insertEvent({ status: "published", organizerId: ORG_A });
+    const t = await confirmedTicket(e);
+    const loc = new URL((await post(ORG_A, e, t.code)).headers.get("location")!, "http://x");
+    const id = loc.searchParams.get("attempt")!;
+    expect(await findCheckinAttempt(id, e, ORG_A)).toMatchObject({ result: "ok" });
+    expect(await findCheckinAttempt(id, other, ORG_A)).toBeNull(); // outro evento
+    expect(await findCheckinAttempt(id, e, ORG_B)).toBeNull(); // outro organizador
+    expect(await findCheckinAttempt("00000000-0000-0000-0000-000000000000", e, ORG_A)).toBeNull(); // inexistente
+    expect(await findCheckinAttempt("xyz", e, ORG_A)).toBeNull(); // malformado
+    expect(await findCheckinAttempt(undefined, e, ORG_A)).toBeNull(); // ausente
+  });
+
+  it("AC-F5-08 tentativas rejeitadas também são gravadas com o resultado real", async () => {
+    const e = await insertEvent({ status: "published", organizerId: ORG_A });
+    const loc = new URL((await post(ORG_A, e, "zzzzzzzz")).headers.get("location")!, "http://x");
+    expect(await findCheckinAttempt(loc.searchParams.get("attempt"), e, ORG_A)).toMatchObject({
+      result: "invalid",
+      code: "ZZZZZZZZ",
+    });
+  });
+
+  it("AC-F5-08 outro organizador não grava tentativa no evento alheio", async () => {
+    const e = await insertEvent({ status: "published", organizerId: ORG_A });
+    expect((await post(ORG_B, e, "ABCDEFGH")).status).toBe(404);
+    const { rows } = await testPool().query("SELECT count(*)::int AS n FROM checkin_attempts WHERE event_id = $1", [e]);
+    expect(rows[0].n).toBe(0);
   });
 });

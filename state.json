@@ -101,8 +101,8 @@
       "name": "Check-in",
       "dir": "docs/features/F5-check-in",
       "wave": "W4",
-      "status": "done",
-      "branch": "feat/F5-check-in",
+      "status": "in_evaluation",
+      "branch": "fix/F5-resultado-servidor",
       "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5",
       "latestReport": "docs/features/F5-check-in/reports/2026-12-01-1315-6310750.md"
     },
