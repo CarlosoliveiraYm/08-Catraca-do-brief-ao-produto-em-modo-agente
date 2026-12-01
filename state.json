@@ -16,20 +16,113 @@
     "gates": "./scripts/gates.sh"
   },
   "waves": [
-    { "id": "W1", "features": ["F1"], "mode": "sequential" },
-    { "id": "W2", "features": ["F2"], "mode": "sequential" },
-    { "id": "W3", "features": ["F3"], "mode": "sequential" },
-    { "id": "W4", "features": ["F4", "F5"], "mode": "parallel" },
-    { "id": "W5", "features": ["F7"], "mode": "sequential" },
-    { "id": "W6", "features": ["F6"], "mode": "sequential" }
+    {
+      "id": "W1",
+      "features": [
+        "F1"
+      ],
+      "mode": "sequential"
+    },
+    {
+      "id": "W2",
+      "features": [
+        "F2"
+      ],
+      "mode": "sequential"
+    },
+    {
+      "id": "W3",
+      "features": [
+        "F3"
+      ],
+      "mode": "sequential"
+    },
+    {
+      "id": "W4",
+      "features": [
+        "F4",
+        "F5"
+      ],
+      "mode": "parallel"
+    },
+    {
+      "id": "W5",
+      "features": [
+        "F7"
+      ],
+      "mode": "sequential"
+    },
+    {
+      "id": "W6",
+      "features": [
+        "F6"
+      ],
+      "mode": "sequential"
+    }
   ],
   "features": {
-    "F1": { "name": "Fundação e contas", "dir": "docs/features/F1-fundacao-contas", "wave": "W1", "status": "planned", "branch": null, "pr": null, "latestReport": null },
-    "F2": { "name": "Eventos do organizador", "dir": "docs/features/F2-eventos", "wave": "W2", "status": "planned", "branch": null, "pr": null, "latestReport": null },
-    "F3": { "name": "Vitrine, compra e gateway", "dir": "docs/features/F3-vitrine-compra", "wave": "W3", "status": "planned", "branch": null, "pr": null, "latestReport": null },
-    "F4": { "name": "API de parceiros", "dir": "docs/features/F4-api-parceiros", "wave": "W4", "status": "planned", "branch": null, "pr": null, "latestReport": null },
-    "F5": { "name": "Check-in", "dir": "docs/features/F5-check-in", "wave": "W4", "status": "planned", "branch": null, "pr": null, "latestReport": null },
-    "F7": { "name": "Painel", "dir": "docs/features/F7-painel", "wave": "W5", "status": "planned", "branch": null, "pr": null, "latestReport": null },
-    "F6": { "name": "Cancelamento", "dir": "docs/features/F6-cancelamento", "wave": "W6", "status": "planned", "branch": null, "pr": null, "latestReport": null }
+    "F1": {
+      "name": "Fundação e contas",
+      "dir": "docs/features/F1-fundacao-contas",
+      "wave": "W1",
+      "status": "in_evaluation",
+      "branch": "feat/F1-fundacao-contas",
+      "pr": null,
+      "latestReport": null
+    },
+    "F2": {
+      "name": "Eventos do organizador",
+      "dir": "docs/features/F2-eventos",
+      "wave": "W2",
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F3": {
+      "name": "Vitrine, compra e gateway",
+      "dir": "docs/features/F3-vitrine-compra",
+      "wave": "W3",
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F4": {
+      "name": "API de parceiros",
+      "dir": "docs/features/F4-api-parceiros",
+      "wave": "W4",
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F5": {
+      "name": "Check-in",
+      "dir": "docs/features/F5-check-in",
+      "wave": "W4",
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F7": {
+      "name": "Painel",
+      "dir": "docs/features/F7-painel",
+      "wave": "W5",
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    "F6": {
+      "name": "Cancelamento",
+      "dir": "docs/features/F6-cancelamento",
+      "wave": "W6",
+      "status": "planned",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    }
   }
 }
