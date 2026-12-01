@@ -53,10 +53,15 @@ do cartão: `0001` aprova, `0002` recusa, `0003` aprova lento, `0004` recusa len
 | Arquivo de estado | [`state.json`](./state.json) |
 | Porta de entrada dos agentes | [`AGENTS.md`](./AGENTS.md) (o [`CLAUDE.md`](./CLAUDE.md) aponta para ele) |
 | Protocolo de avaliação | [`docs/evaluation.md`](./docs/evaluation.md) |
+| Wave paralela W4 (processo e prova) | [`docs/waves/W4.md`](./docs/waves/W4.md) |
 
 Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/` (relatórios imutáveis).
 
-**PRs da wave paralela (W4: F4 ∥ F5):** _a preencher após o merge._
+**PRs da wave paralela (W4: F4 ∥ F5):**
+- [PR #5 — F5 Check-in](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5): primeiro commit 15:54:09Z, último 16:28:31Z
+- [PR #6 — F4 API de parceiros](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/6): primeiro commit 16:28:14Z, último 16:37:26Z
+
+O processo (worktrees e tmux com duas sessões do Claude Code), a prova dos horários e as lições aprendidas estão em [`docs/waves/W4.md`](./docs/waves/W4.md).
 
 ## Decisões
 

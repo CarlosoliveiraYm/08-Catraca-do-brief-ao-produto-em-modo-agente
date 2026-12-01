@@ -49,6 +49,7 @@ assíncrona do gateway · Vitest · Docker Compose.
 2. Uma feature só começa a ser implementada com `spec.md`, `plan.md` e `contract.md` prontos.
 3. **Uma feature por branch** (`feat/F<n>-<nome>`), integrada à `main` por PR. Na wave paralela, cada feature fica no seu worktree (`.worktrees/F<n>`).
 4. **Quem implementa não avalia.** A avaliação é feita por um agente de contexto vazio, seguindo `docs/evaluation.md`.
+   Uma única **sessão orquestradora** dispara as avaliações, abre os PRs e faz os merges. Sessões implementadoras fazem push da branch e **param**: não avaliam, não abrem PR e não fazem merge, nem da própria feature nem da de outra.
 5. **Relatórios são imutáveis.** Cada avaliação gera um arquivo **novo** em `reports/`, que nunca é editado depois do commit. Uma reavaliação gera outro arquivo.
 6. Atualize o `state.json` ao mudar o status de uma feature e ao gerar um relatório.
 7. `./scripts/gates.sh` precisa passar antes de abrir PR e antes de pedir avaliação.
