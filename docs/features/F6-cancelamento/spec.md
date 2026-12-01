@@ -82,3 +82,8 @@ nada muda (INV-2).
 - `AC-F6-03`: 30 compras simultâneas com um cancelamento no meio, em várias rodadas. No fim, não há nenhum `pending` nem `confirmed`, e toda compra resultou em ingresso transicionado ou em `event_not_available`/`sold_out`. Também a resposta tardia do worker real não altera ingresso cancelado.
 - `AC-F6-04`: o handler chamado por outro organizador devolve 404 e não altera nada.
 - `XC-*-F6-*`: vitrine/catálogo, API (handlers), check-in e painel depois do cancelamento real.
+
+## 4. Prova de mutação do teste AC-F6-03
+- **Sem `lockEvent`, mas com a ordem atual** (evento primeiro, ingressos depois): o teste **passa**. O próprio `UPDATE events` pega o lock de linha e espera as compras em andamento, e o `UPDATE tickets` seguinte enxerga tudo o que foi comitado. A ordem já protege.
+- **Sem `lockEvent` e com a ordem invertida** (ingressos antes do evento): o teste **falha**, com 9 ingressos `pending` sobrevivendo num evento cancelado. É o bug "evento cancelado continuava deixando gente entrar" da primeira tentativa.
+- **Conclusão:** o `lockEvent` explícito torna a correção **independente da ordem das instruções** e deixa a regra INV-1 uniforme (compra, edição, check-in e cancelamento usam o mesmo lock). O teste AC-F6-03 detecta a regressão real.

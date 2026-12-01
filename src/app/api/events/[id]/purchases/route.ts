@@ -1,6 +1,7 @@
 import { accessDecision, loginUrl } from "@/lib/auth/access";
 import { getCurrentUser, notFoundResponse, seeOther } from "@/lib/auth/guards";
 import { purchaseTicket } from "@/lib/tickets/purchase";
+import { readForm } from "@/lib/http/form";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -13,7 +14,7 @@ export async function POST(req: Request, { params }: Ctx) {
   if (decision === "login") return seeOther(loginUrl(eventPage));
   if (decision === "not_found" || !user) return notFoundResponse();
 
-  const form = await req.formData();
+  const form = await readForm(req);
   const rawCard = form.get("cardNumber");
   const cardNumber = typeof rawCard === "string" ? rawCard.replace(/[\s-]/g, "") : rawCard;
 

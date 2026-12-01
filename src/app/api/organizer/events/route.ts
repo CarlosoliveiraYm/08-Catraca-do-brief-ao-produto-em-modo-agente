@@ -1,6 +1,7 @@
 import { authorizeOrganizerRequest, seeOther } from "@/lib/auth/guards";
 import { createEvent } from "@/lib/events/service";
 import { parseEventForm } from "@/lib/events/validation";
+import { readForm } from "@/lib/http/form";
 
 const FIELDS = ["name", "startsAt", "venue", "capacity", "price"] as const;
 
@@ -8,7 +9,7 @@ export async function POST(req: Request) {
   const auth = await authorizeOrganizerRequest();
   if ("response" in auth) return auth.response;
 
-  const form = await req.formData();
+  const form = await readForm(req);
   const raw = Object.fromEntries(FIELDS.map((f) => [f, form.get(f)]));
   const parsed = parseEventForm(raw);
   if (!parsed.ok) {

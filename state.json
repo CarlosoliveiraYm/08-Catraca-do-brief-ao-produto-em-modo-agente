@@ -119,8 +119,8 @@
       "name": "Cancelamento",
       "dir": "docs/features/F6-cancelamento",
       "wave": "W6",
-      "status": "planned",
-      "branch": null,
+      "status": "in_evaluation",
+      "branch": "feat/F6-cancelamento",
       "pr": null,
       "latestReport": null
     }
