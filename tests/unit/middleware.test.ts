@@ -13,10 +13,11 @@ describe("AC-F5-08 middleware da página de gestão", () => {
     expect(res.headers.get("allow")).toBe("GET, HEAD");
   });
 
-  it.each(["GET", "HEAD"])("%s com texto livre -> 307 para a URL limpa", (method) => {
+  it.each(["GET", "HEAD"])("%s com texto livre -> rewrite (200 no mesmo endereço) para a query limpa", (method) => {
     const res = run("/organizer/events/evt_abc?checkin=ok&x=Entrada%20liberada", method);
-    expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("http://localhost:3000/organizer/events/evt_abc?checkin=ok");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/organizer/events/evt_abc?checkin=ok");
   });
 
   it("GET canônico passa direto", () => {

@@ -23,7 +23,10 @@ export default async function ManageEventPage({ params, searchParams }: Props) {
   const event = await getOwnedEventOr404(user, id);
   const { error, ok, attempt } = await searchParams;
   const occupied = await occupiedSeats(getPool(), event.id);
-  const errorMessage = eventErrorMessage(error, occupied);
+  // Mensagens vindas da URL só aparecem se forem coerentes com o estado real do evento (AC-F5-08):
+  // "event_cancelled" num evento ativo seria uma mensagem falsa (e contém "Evento cancelado", que é
+  // a mensagem do check-in).
+  const errorMessage = error === "event_cancelled" && event.status !== "cancelled" ? null : eventErrorMessage(error, occupied);
   const okMessage = ok && ok in EVENT_OK ? EVENT_OK[ok as keyof typeof EVENT_OK] : null;
   const cancelled = event.status === "cancelled";
 

@@ -66,3 +66,14 @@ podia ser enganada. O Fluxo do avaliador final apontou isso (`docs/fluxo-avaliad
 - `AC-F5-06`: a precedência (código de outro evento em evento cancelado dá `invalid`; pendente em evento cancelado dá `cancelled`; recusado, cancelado e estornado dão `not_confirmed`; `already_used` só para confirmado com check-in), a normalização do código (minúsculas e espaços) e a concorrência (dois check-ins simultâneos dão exatamente um `ok`).
 - `AC-F5-07`: o handler de check-in, chamado por outro organizador, devolve 404 e não marca `checked_in_at`.
 - `AC-F5-08`: o handler grava a tentativa e redireciona com `attempt`; `findCheckinAttempt` só devolve a tentativa para o mesmo evento e organizador; UUID inválido, inexistente ou de outro organizador devolve `null`.
+
+### 2.5 Endurecimento da página de gestão contra mensagens forjadas (AC-F5-08)
+Ciclo de correções guiado pelas avaliações independentes (relatórios em `reports/`):
+
+| Reprovação | Causa | Correção |
+|---|---|---|
+| `…1621-c06385c` | O Next.js ecoa os parâmetros da URL no payload RSC (`<script>`) | `src/middleware.ts` + `canonicalManageQuery`: só passam `ok`, `error` e `checkin` de uma lista fechada e `attempt` como UUID |
+| `…1633-c3768f1` | O middleware só tratava GET; POST na página renderizava e ecoava a query | Página de gestão só aceita GET e HEAD; os outros métodos recebem 405 |
+| `…1642-43869b9` | (a) O redirect canônico dava 307 onde o contrato pede 200; (b) `?error=event_cancelled` em evento ativo exibia "Evento cancelado não pode ser…" | (a) *rewrite* em vez de redirect: 200 no mesmo endereço, renderizando só a query limpa; (b) a página só exibe `event_cancelled` se o evento estiver de fato cancelado |
+
+**Limite conhecido.** O Next guarda a URL original, **codificada**, num campo interno do payload (a URL canônica do roteador). Os espaços viram `+` e os acentos viram `%XX`. Como as cinco mensagens da R10 têm espaço, a frase exata nunca aparece por esse caminho. As páginas 404 do Next (fora da página de gestão) também ecoam a query, e ficam fora do escopo da R10.
