@@ -83,8 +83,8 @@
       "name": "Vitrine, compra e gateway",
       "dir": "docs/features/F3-vitrine-compra",
       "wave": "W3",
-      "status": "planned",
-      "branch": null,
+      "status": "in_evaluation",
+      "branch": "feat/F3-vitrine-compra",
       "pr": null,
       "latestReport": null
     },

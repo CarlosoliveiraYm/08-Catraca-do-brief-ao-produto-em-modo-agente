@@ -61,8 +61,14 @@ Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/` (
 ## Decisões
 
 - **Stack:** Next.js 15 (UI e API num só serviço, o que significa um container a menos e um único processo para subir), TypeScript, PostgreSQL 17 com `pg` e SQL explícito, pg-boss e Vitest. Usar SQL sem ORM deixa à vista os locks e os updates condicionais de que as regras R07 e R11 dependem. O Postgres também serve de fila, então não há outro serviço para operar.
-- **R07 sob concorrência:** toda compra roda numa transação que trava a linha do evento (`SELECT … FOR UPDATE`), conta as vagas ocupadas e só então insere o ingresso. As compras no mesmo evento são serializadas no banco, e eventos diferentes não se bloqueiam. A prova é um teste nos gates com 30 compras simultâneas, repetido em vários eventos novos. _Detalhes na spec da F3._
-- **Resposta assíncrona do gateway:** a compra responde `pending` e agenda um job no pg-boss com o atraso da tabela do brief. O worker aplica o resultado com `UPDATE … WHERE status='pending'`, então uma resposta tardia não altera ingresso cancelado ou estornado (R11). _Detalhes na spec da F3._
+- **R07 sob concorrência:** toda compra, da vitrine ou da API, passa pelo mesmo serviço (`purchaseTicket`, em `src/lib/tickets/purchase.ts`). Ele abre uma transação e trava a linha do evento com `SELECT … FOR UPDATE` (`lockEvent`). Com o lock ativo, conta as vagas ocupadas (pendentes + confirmados) e só então insere o ingresso. Compras no mesmo evento são serializadas no banco, e eventos diferentes não se bloqueiam. A edição de lotação (F2) e o cancelamento (F6) usam o **mesmo** lock.
+  - **Prova automatizada:** `tests/tickets/concurrency.test.ts` dispara 30 compras simultâneas em 5 eventos novos com lotação 5 e exige exatamente 5 sucessos e 25 `sold_out` em cada um.
+  - **Prova de que o teste detecta a falha (mutação):** sem o `FOR UPDATE`, o mesmo teste falha com `{ ok: 16, soldOut: 14 }`, ou seja, 16 ingressos vendidos para 5 lugares.
+  - **Contra o produto rodando:** a rajada de 30 `curl` simultâneos resultou em 5/25 em todas as rodadas.
+- **Resposta assíncrona do gateway:** a compra responde `pending` na hora. Na **mesma transação** que cria o ingresso, ela enfileira no pg-boss (fila no próprio Postgres) um job com `startAfter` igual ao atraso simulado. Se a compra falhar, o job não existe; se ela comitar, o job existe, então nunca fica ingresso pendente sem resposta.
+  - O worker roda no processo do Next (`src/instrumentation.ts`), com polling de 0,5 s. Ele aplica o resultado com `UPDATE … WHERE status = 'pending'`, o que é idempotente e faz uma resposta tardia não alterar ingresso cancelado ou estornado (R11).
+  - Os atrasos ficam no início das faixas do brief (2–4 s e 30–38 s), para que o polling não estoure a janela.
+  - O atraso é escalável por `GATEWAY_DELAY_SCALE`: 1 no modo padrão, 0,01 só nos gates.
 - **Avaliação isolada:** cada feature é avaliada por um subagente Claude Code novo, de contexto vazio, que recebe só o commit e o contrato e grava um relatório novo e imutável. Veja [`docs/evaluation.md`](./docs/evaluation.md).
 
 ## Regras de entrega
