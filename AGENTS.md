@@ -16,6 +16,11 @@ SDD (Spec-Driven Development). Leia este arquivo inteiro antes de qualquer açã
 
 `npm run up|down|gates` são atalhos para os mesmos scripts.
 
+**Ambientes paralelos (worktrees da wave paralela).** Defina um projeto e uma porta próprios em
+**todos** os comandos, para não derrubar o ambiente de outro agente:
+`export CATRACA_PROJECT=catraca-f4 WEB_PORT=3004` (F4) ou `export CATRACA_PROJECT=catraca-f5 WEB_PORT=3005` (F5).
+Sem essas variáveis, o padrão é o projeto `catraca` na porta 3000, que é o que o avaliador usa.
+
 **Credenciais da seed** (senha de todas: `catraca123`): `organizador.a@catraca.dev`,
 `organizador.b@catraca.dev` e `participante@catraca.dev`. **Chave de parceiro:** `catraca-parceiro-2026`.
 

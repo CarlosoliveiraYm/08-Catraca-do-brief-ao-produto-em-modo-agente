@@ -4,10 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+project="${CATRACA_PROJECT:-catraca}"
 args=(down --remove-orphans)
 if [[ "${1:-}" == "--volumes" ]]; then args+=(--volumes); fi
-docker compose "${args[@]}"
+docker compose -p "$project" "${args[@]}"
 
 # Garante que nenhum resto do ambiente de gates ficou para trás.
-docker compose -f docker-compose.gates.yml down --volumes --remove-orphans >/dev/null 2>&1 || true
-echo "Catraca derrubado."
+docker compose -p "${project}-gates" -f docker-compose.gates.yml down --volumes --remove-orphans >/dev/null 2>&1 || true
+echo "Catraca derrubado (projeto ${project})."
