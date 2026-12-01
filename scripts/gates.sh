@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Gates do projeto: typecheck + lint + testes automatizados (unitários e de integração com Postgres).
+# Roda tudo em containers efêmeros; não precisa de Node local e não mexe no ambiente do up.sh.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+compose=(docker compose -f docker-compose.gates.yml)
+cleanup() { "${compose[@]}" down --volumes --remove-orphans >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+
+"${compose[@]}" build gates || exit 1
+"${compose[@]}" run --rm gates "$@"
+rc=$?
+
+if [[ $rc -eq 0 ]]; then echo "GATES: OK"; else echo "GATES: FALHOU (código $rc)"; fi
+exit $rc

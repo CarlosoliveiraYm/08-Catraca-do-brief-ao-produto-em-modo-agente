@@ -1,0 +1,65 @@
+# AGENTS.md — porta de entrada dos agentes
+
+Você está no repositório do **Catraca**, um MVP de venda de ingressos construído por agentes com
+SDD (Spec-Driven Development). Leia este arquivo inteiro antes de qualquer ação.
+
+## 1. Comandos (só Docker é necessário)
+
+| O quê | Comando | Resultado esperado |
+|---|---|---|
+| Subir tudo (migrations + seed) | `./scripts/up.sh` | `WEB=http://localhost:3000`, healthy |
+| Derrubar tudo | `./scripts/down.sh` (`--volumes` apaga o banco) | nenhuma porta, nenhum container `catraca-*` |
+| Gates (typecheck + lint + testes) | `./scripts/gates.sh` | termina com `GATES: OK` e código 0 |
+| Um teste específico | `./scripts/gates.sh npx vitest run tests/<arquivo>` | — |
+| Logs do app | `docker compose logs -f app` | — |
+| SQL no banco do ambiente | `docker compose exec db psql -U catraca -d catraca` | — |
+
+`npm run up|down|gates` são atalhos para os mesmos scripts.
+
+**Credenciais da seed** (senha de todas: `catraca123`): `organizador.a@catraca.dev`,
+`organizador.b@catraca.dev` e `participante@catraca.dev`. **Chave de parceiro:** `catraca-parceiro-2026`.
+
+## 2. Mapa dos artefatos
+
+| Artefato | Caminho |
+|---|---|
+| Brief da fundadora (R01–R13 e Fluxo do avaliador) | `Desafio.md` |
+| PRD: features, Provides/Consumes, grafo, waves e critérios | `docs/prd.md` |
+| Pasta de cada feature: `spec.md`, `plan.md`, `contract.md` e `reports/` | `docs/features/F<n>-<nome>/` |
+| Estado do projeto (status e último relatório) | `state.json` |
+| Protocolo e modelo do relatório de avaliação | `docs/evaluation.md` |
+| Migrations / seed | `db/migrations/*.sql`, `db/seed.mjs` |
+| Código | `src/app` (rotas e páginas Next.js), `src/lib` (domínio) |
+| Testes (rodam nos gates) | `tests/` |
+
+## 3. Stack
+Next.js 15 (App Router, UI e API no mesmo serviço) · TypeScript · PostgreSQL 17 com `pg` puro e SQL
+explícito (sem ORM, para que locks e updates condicionais fiquem visíveis) · pg-boss para a resposta
+assíncrona do gateway · Vitest · Docker Compose.
+
+## 4. Regras do projeto (obrigatórias)
+
+### Processo
+1. **Comece pelo `state.json`**, que diz em que ponto o projeto está. Depois leia `docs/prd.md` e a pasta da sua feature.
+2. Uma feature só começa a ser implementada com `spec.md`, `plan.md` e `contract.md` prontos.
+3. **Uma feature por branch** (`feat/F<n>-<nome>`), integrada à `main` por PR. Na wave paralela, cada feature fica no seu worktree (`.worktrees/F<n>`).
+4. **Quem implementa não avalia.** A avaliação é feita por um agente de contexto vazio, seguindo `docs/evaluation.md`.
+5. **Relatórios são imutáveis.** Cada avaliação gera um arquivo **novo** em `reports/`, que nunca é editado depois do commit. Uma reavaliação gera outro arquivo.
+6. Atualize o `state.json` ao mudar o status de uma feature e ao gerar um relatório.
+7. `./scripts/gates.sh` precisa passar antes de abrir PR e antes de pedir avaliação.
+8. Não altere o contrato para fazer um item passar. Se o contrato estiver errado, mude-o num commit separado e explicado, antes da avaliação.
+
+### Domínio (invariantes do PRD, seção 2)
+- **INV-1 (R07):** criar ingresso, alterar lotação e cancelar evento acontecem em transação, com a linha do evento travada (`SELECT … FOR UPDATE`) pelo helper único da F2. Nunca conte vagas fora dessa transação para decidir uma venda.
+- **INV-2 (R08/R11):** o resultado do gateway só se aplica com `UPDATE tickets … WHERE status = 'pending'`.
+- **INV-3 (R03/R12):** o ingresso grava `price_cents` na compra. A receita soma esse campo dos `confirmed`.
+- **INV-4 (R13):** toda rota em `/organizer/*` usa `getOwnedEvent`, e evento de outro organizador responde 404 sem dado.
+- A vitrine e a API usam **o mesmo** serviço de compra (`F3.purchase`). Nada de regra duplicada por canal.
+- Mensagens e rótulos da UI são **exatamente** os do brief (ex.: `Ingressos esgotados`, `Entrada liberada`).
+- O contrato da API de parceiros é fixo (`Desafio.md` → "API de parceiros"). Não mude campos nem códigos.
+
+### Ambiente
+- O modo padrão é o gateway simulado com `GATEWAY_DELAY_SCALE=1` (os tempos reais do brief). Só os gates usam escala menor.
+- Nenhuma chave real. Variáveis de ambiente novas vão para o `docker-compose.yml` com valor padrão.
+- Mudança de schema = nova migration `db/migrations/NNN_nome.sql`. Nunca edite uma migration já mergeada.
+- A seed precisa continuar idempotente (os gates testam isso).

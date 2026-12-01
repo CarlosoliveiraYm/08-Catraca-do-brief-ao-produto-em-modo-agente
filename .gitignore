@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env
+.env.local
+.worktrees/
+coverage/
+.DS_Store

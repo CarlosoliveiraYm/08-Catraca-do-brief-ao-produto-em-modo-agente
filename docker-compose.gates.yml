@@ -1,0 +1,33 @@
+# Ambiente efêmero dos gates (./scripts/gates.sh): Postgres em memória + runner de testes.
+# Projeto separado ("catraca-gates"), então não interfere no ambiente que está no ar.
+name: catraca-gates
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    command: ["postgres", "-c", "max_connections=200", "-c", "fsync=off"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gates:
+    build:
+      context: .
+      target: dev
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
+      PARTNER_API_KEY: test-partner-key
+      PAYMENT_GATEWAY: simulated
+      # Nos testes os atrasos do gateway são encurtados; o modo padrão (docker-compose.yml) usa 1.
+      GATEWAY_DELAY_SCALE: "0.01"
+    depends_on:
+      db:
+        condition: service_healthy
