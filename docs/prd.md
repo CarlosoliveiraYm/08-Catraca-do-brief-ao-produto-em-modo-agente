@@ -250,7 +250,7 @@ Formato: `XC-<provedor>-<consumidor>-NN`. Cada critério fica coberto no contrat
 | XC-F2-F4-01 | F2→F4 | R02 | O rascunho não aparece em `GET /api/partner/events` e a compra dele responde 404 `event_not_available`. Publicado, aparece com `availableSeats` = lotação e `priceCents` correto. |
 | XC-F3-F4-01 | F3→F4 | R05, R06, R07, R08 | A compra pela API ocupa vaga (`availableSeats` cai) e fica `pending`. O cartão 0004 vira `declined` e libera a vaga. Com vagas esgotadas pela API, a vitrine exibe **Ingressos esgotados**. O ingresso comprado na vitrine é consultável pela API. |
 | XC-F2-F5-01 | F2→F5 | R04, R13 | O check-in fica na página de gestão do evento. O organizador B não acessa o check-in do evento de A. |
-| XC-F3-F5-01 | F3→F5 | R09, R10 | O código confirmado da vitrine e o código da API dão **Entrada liberada**. O código pendente dá **Ingresso não confirmado**. O código de outro evento dá **Ingresso inválido para este evento**. |
+| XC-F3-F5-01 | F3→F5 | R09, R10 | O código de um ingresso confirmado comprado na vitrine (F3) dá **Entrada liberada**. O código pendente ou recusado dá **Ingresso não confirmado**. O código de outro evento dá **Ingresso inválido para este evento**. |
 | XC-F2-F7-01 | F2→F7 | R04, R13 | O painel fica na página de gestão. O organizador B não vê o painel do evento de A. |
 | XC-F3-F7-01 | F3→F7 | R03, R05, R12 | Com compras na vitrine (preço R$ 100) e preço alterado para R$ 150 antes de outra compra, a receita soma os preços vigentes em cada compra. Pendentes e Vagas disponíveis refletem pendentes e recusas. |
 | XC-F4-F7-01 | F4→F7 | R12 | Compras pela API aparecem em Confirmados, Pendentes, Vagas e Receita como as da vitrine. |
@@ -265,6 +265,7 @@ Formato: `XC-<provedor>-<consumidor>-NN`. Cada critério fica coberto no contrat
 Valem para interações entre features da mesma wave, que não são arestas do grafo:
 - **IC-01 (R10, R09)** O check-in (F5) reflete `checkedIn: true` em `GET /api/partner/tickets/{id}` (F4).
 - **IC-02** O Fluxo do avaliador do brief (passos 1–17) passa inteiro, a partir de um clone limpo da main.
+- **IC-03 (R10, R06)** O código de um ingresso comprado **pela API** (F4) funciona no check-in (F5) como o da vitrine: dá **Entrada liberada** se confirmado e **Ingresso não confirmado** se pendente.
 
 ## 8. Rastreabilidade R01–R13
 
@@ -279,7 +280,7 @@ Valem para interações entre features da mesma wave, que não são arestas do g
 | R07 | AC-F3-06, AC-F3-07, AC-F4-05, AC-F6-03, XC-F3-F4-01 |
 | R08 | AC-F3-03, AC-F3-05, XC-F3-F4-01 |
 | R09 | AC-F3-08, AC-F4-04, XC-F1-F3-01, XC-F3-F5-01, IC-01 |
-| R10 | AC-F5-01 … AC-F5-06, XC-F3-F5-01, XC-F5-F7-01, XC-F5-F6-01 |
+| R10 | AC-F5-01 … AC-F5-06, XC-F3-F5-01, XC-F5-F7-01, XC-F5-F6-01, IC-03 |
 | R11 | AC-F3-10, AC-F6-01 … AC-F6-03, XC-F2-F6-01, XC-F3-F6-01, XC-F4-F6-01, XC-F5-F6-01, XC-F7-F6-01 |
 | R12 | AC-F7-01 … AC-F7-03, XC-F3-F7-01, XC-F4-F7-01, XC-F5-F7-01, XC-F7-F6-01 |
 | R13 | AC-F1-07, AC-F2-05, AC-F5-07, AC-F7-04, AC-F6-04, XC-F1-F2-01, XC-F2-F5-01, XC-F2-F7-01 |

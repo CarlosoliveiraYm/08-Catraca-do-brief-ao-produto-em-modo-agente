@@ -4,7 +4,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-compose=(docker compose -f docker-compose.gates.yml)
+# Com CATRACA_PROJECT definido (worktrees em paralelo), cada checkout usa um projeto de gates próprio.
+compose=(docker compose -p "${CATRACA_PROJECT:-catraca}-gates" -f docker-compose.gates.yml)
 cleanup() { "${compose[@]}" down --volumes --remove-orphans >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
