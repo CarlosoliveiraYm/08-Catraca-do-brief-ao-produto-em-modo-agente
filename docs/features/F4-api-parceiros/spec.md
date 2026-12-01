@@ -3,7 +3,7 @@
 - **PRD:** `docs/prd.md` → F4 (AC-F4-01 … AC-F4-05), XC-F2-F4-01 e XC-F3-F4-01
 - **Wave:** W4 (**paralela** com a F5). Branch `feat/F4-api-parceiros`, worktree `.worktrees/F4`.
 - **Consome:** `F2.catalog` (`listEventsOnSale`), `F3.purchase` (`purchaseTicket`), `F3.tickets` (`getTicket`)
-- **Provê:** as 3 rotas do **contrato fixo** do brief (`Desafio.md` → "API de parceiros")
+- **Provê:** as 3 rotas do **contrato fixo** do brief (seção "API de parceiros" do enunciado), detalhado na seção 2 desta spec
 
 ## 1. Escopo
 Só a camada HTTP da API de parceiros. **Nenhuma regra de negócio nova**: lotação, ordem de erros

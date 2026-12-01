@@ -1,7 +1,8 @@
 # Catraca
 
 Venda de ingressos para eventos pequenos (shows em bar, workshops, meetups), construída por agentes
-em modo SDD a partir do brief em [`Desafio.md`](./Desafio.md).
+em modo SDD a partir do brief da fundadora (enunciado do desafio do MBA, regras R01–R13), traduzido no
+[PRD](./docs/prd.md).
 
 > **Estado:** as 7 features (F1–F7) estão concluídas, avaliadas de forma independente e mergeadas
 > na `main`, conforme o [`state.json`](./state.json). Gates: 151 testes automatizados.

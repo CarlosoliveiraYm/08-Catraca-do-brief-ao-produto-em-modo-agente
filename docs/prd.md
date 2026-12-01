@@ -1,6 +1,6 @@
 # PRD — Catraca (MVP)
 
-> Fonte: o brief da fundadora (`Desafio.md`, regras R01–R13). Este PRD é a fonte de verdade do
+> Fonte: o brief da fundadora (enunciado do desafio, regras R01–R13). Este PRD é a fonte de verdade do
 > projeto para agentes implementadores e avaliadores. Specs, planos e contratos de cada feature
 > derivam daqui e rastreiam os IDs abaixo.
 

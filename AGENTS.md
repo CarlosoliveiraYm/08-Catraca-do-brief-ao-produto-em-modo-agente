@@ -28,7 +28,8 @@ Sem essas variáveis, o padrão é o projeto `catraca` na porta 3000, que é o q
 
 | Artefato | Caminho |
 |---|---|
-| Brief da fundadora (R01–R13 e Fluxo do avaliador) | `Desafio.md` |
+| Regras do brief (R01–R13), rastreadas em critérios | `docs/prd.md` |
+| Contrato fixo da API de parceiros | `docs/features/F4-api-parceiros/spec.md` |
 | PRD: features, Provides/Consumes, grafo, waves e critérios | `docs/prd.md` |
 | Pasta de cada feature: `spec.md`, `plan.md`, `contract.md` e `reports/` | `docs/features/F<n>-<nome>/` |
 | Estado do projeto (status e último relatório) | `state.json` |
@@ -63,7 +64,7 @@ assíncrona do gateway · Vitest · Docker Compose.
 - A vitrine e a API usam **o mesmo** serviço de compra (`F3.purchase`). Nada de regra duplicada por canal.
 - Mensagens e rótulos da UI são **exatamente** os do brief (ex.: `Ingressos esgotados`, `Entrada liberada`).
 - Texto que mistura rótulo e valor (ex.: `Vagas disponíveis: 2`, `Receita R$ 350,00`) é renderizado como **uma string única** (template literal). No JSX, `Rótulo: {n}` vira `Rótulo: <!-- -->2` no HTML e quebra as verificações textuais.
-- O contrato da API de parceiros é fixo (`Desafio.md` → "API de parceiros"). Não mude campos nem códigos.
+- O contrato da API de parceiros é fixo (`docs/features/F4-api-parceiros/spec.md`, seção 2). Não mude campos nem códigos.
 
 ### Ambiente
 - O modo padrão é o gateway simulado com `GATEWAY_DELAY_SCALE=1` (os tempos reais do brief). Só os gates usam escala menor.
