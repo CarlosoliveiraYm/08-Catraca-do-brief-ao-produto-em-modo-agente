@@ -179,6 +179,7 @@ IDs: `evt_` + 10 caracteres, `tkt_` + 10 caracteres e `usr_` + 10 caracteres (ba
 - **AC-F5-05 (R10)** Caso contrário → **Entrada liberada**, e o ingresso passa a ter `checked_in_at`.
 - **AC-F5-06 (R10)** Precedência: código de outro evento numa página de evento cancelado → *inválido*. Ingresso pendente de evento cancelado → *Evento cancelado*. Dois check-ins simultâneos do mesmo código geram exatamente um *Entrada liberada*.
 - **AC-F5-07 (R13)** O check-in só é aceito pelo dono do evento (outro organizador recebe 404).
+- **AC-F5-08 (R10, R13)** A mensagem exibida vem de uma tentativa de check-in **registrada pelo servidor** para este evento e este organizador. Um endereço forjado (ex.: `?checkin=ok`) ou a tentativa de outro organizador não exibe mensagem nenhuma. _(Critério acrescentado depois da entrega, a partir de uma observação do Fluxo do avaliador final.)_
 
 ### F7 — Painel
 **Provê:** `getDashboard(eventId)` e o painel na seção reservada da página de gestão.
@@ -280,10 +281,10 @@ Valem para interações entre features da mesma wave, que não são arestas do g
 | R07 | AC-F3-06, AC-F3-07, AC-F4-05, AC-F6-03, XC-F3-F4-01 |
 | R08 | AC-F3-03, AC-F3-05, XC-F3-F4-01 |
 | R09 | AC-F3-08, AC-F4-04, XC-F1-F3-01, XC-F3-F5-01, IC-01 |
-| R10 | AC-F5-01 … AC-F5-06, XC-F3-F5-01, XC-F5-F7-01, XC-F5-F6-01, IC-03 |
+| R10 | AC-F5-01 … AC-F5-06, AC-F5-08, XC-F3-F5-01, XC-F5-F7-01, XC-F5-F6-01, IC-03 |
 | R11 | AC-F3-10, AC-F6-01 … AC-F6-03, XC-F2-F6-01, XC-F3-F6-01, XC-F4-F6-01, XC-F5-F6-01, XC-F7-F6-01 |
 | R12 | AC-F7-01 … AC-F7-03, XC-F3-F7-01, XC-F4-F7-01, XC-F5-F7-01, XC-F7-F6-01 |
-| R13 | AC-F1-07, AC-F2-05, AC-F5-07, AC-F7-04, AC-F6-04, XC-F1-F2-01, XC-F2-F5-01, XC-F2-F7-01 |
+| R13 | AC-F1-07, AC-F2-05, AC-F5-07, AC-F5-08, AC-F7-04, AC-F6-04, XC-F1-F2-01, XC-F2-F5-01, XC-F2-F7-01 |
 
 ## 9. Requisitos não funcionais
 - Sobe com um único comando em Linux/macOS com Docker, Git e Node LTS. Todo runtime roda em container.
