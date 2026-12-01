@@ -66,12 +66,12 @@ Para cada cartão `123`, `40000000000000011` (17 dígitos) e `400000000000000a`:
 ### C-05 — Pendente ocupa vaga; recusa lenta libera a vaga; esgotado (AC-F3-05, AC-F3-06, AC-F3-03, R07, R08)
 1. `S=$(create a.jar "Show C05" 1 50); publish a.jar $S; T0=$(date +%s); buy p.jar $S 4000000000000004` → `303 …/me/tickets?ok=purchased`. Depois, `T=$(last_ticket $S)`.
 2. Imediatamente:
-   - `curl -s $WEB/events/$S` contém `Ingressos esgotados` e **não** contém `name="cardNumber"`;
+   - `curl -s -b p.jar $WEB/events/$S` (participante logado) contém `Ingressos esgotados` e **não** contém `name="cardNumber"`;
    - `curl -s $WEB/` contém `Vagas disponíveis: 0`;
    - `buy p.jar $S 4000000000000001` → `303` para `/events/$S?error=sold_out`, cuja página contém `Ingressos esgotados`;
    - a contagem de ingressos de `$S` continua `1`.
 3. Em `T0 + 25` s: `tstatus $T` → `pending`, ainda ocupando a vaga.
-4. Em `T0 + 42` s: `tstatus $T` → `declined`. `resolved_at − created_at` fica entre `30` e `40`. `curl -s $WEB/events/$S` contém `name="cardNumber"` e não contém `Ingressos esgotados` (a vaga foi liberada).
+4. Em `T0 + 42` s: `tstatus $T` → `declined`. `resolved_at − created_at` fica entre `30` e `40`. `curl -s -b p.jar $WEB/events/$S` (participante logado) contém `name="cardNumber"` e não contém `Ingressos esgotados` (a vaga foi liberada).
 5. `buy p.jar $S 4000000000000001` → `ok=purchased` (a vaga liberada é vendável).
 
 ### C-06 — Demais finais de cartão (AC-F3-03)
@@ -100,7 +100,7 @@ compra) e `T0`, a hora da primeira compra.
 ### C-09 — Lotação e compras reais (XC-F2-F3-02)
 1. `L=$(create a.jar "Show C09" 2 100); publish a.jar $L`, depois `buy p.jar $L 4000000000000001` duas vezes. As 2 vagas ficam ocupadas.
 2. `edit a.jar $L "Show C09" 1 100` → `303 …?error=capacity_below_occupied`, e a `capacity` continua `2`.
-3. `edit a.jar $L "Show C09" 3 100` → `ok=updated`. `curl -s $WEB/` contém `Vagas disponíveis: 1`, e `curl -s $WEB/events/$L` contém `name="cardNumber"`.
+3. `edit a.jar $L "Show C09" 3 100` → `ok=updated`. `curl -s $WEB/` contém `Vagas disponíveis: 1`, e `curl -s -b p.jar $WEB/events/$L` (participante logado) contém `name="cardNumber"`.
 4. `buy p.jar $L 4000000000000001` → `ok=purchased`, e uma 4ª compra → `error=sold_out`.
 
 ### C-10 — Resposta do gateway só altera ingresso pendente; modo simulado sem chaves (AC-F3-10, AC-F3-11)
