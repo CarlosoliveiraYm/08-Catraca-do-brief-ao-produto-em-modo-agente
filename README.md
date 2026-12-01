@@ -1,10 +1,11 @@
 # Catraca
 
 Venda de ingressos para eventos pequenos (shows em bar, workshops, meetups), construída por agentes
-em modo SDD a partir do brief em [`Desafio.md`](./Desafio.md).
+em modo SDD a partir do brief da fundadora (enunciado do desafio do MBA, regras R01–R13), traduzido no
+[PRD](./docs/prd.md).
 
 > **Estado:** as 7 features (F1–F7) estão concluídas, avaliadas de forma independente e mergeadas
-> na `main`, conforme o [`state.json`](./state.json). Gates: 151 testes automatizados.
+> na `main`, conforme o [`state.json`](./state.json). Gates: 190 testes automatizados e o build de produção.
 
 ## Como rodar
 
@@ -15,7 +16,7 @@ tudo roda em container.
 |---|---|
 | Subir (build, migrations e seed) | `./scripts/up.sh` |
 | Derrubar | `./scripts/down.sh` (com `--volumes` apaga também o banco) |
-| Gates (typecheck, lint e testes) | `./scripts/gates.sh` |
+| Gates (typecheck, lint, testes e build de produção) | `./scripts/gates.sh` |
 
 A porta pode ser trocada com `WEB_PORT=8080 ./scripts/up.sh`.
 
@@ -61,10 +62,10 @@ Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/` (
 | Feature | Wave | PR | Relatório mais recente |
 |---|---|---|---|
 | F1 Fundação e contas | W1 | [#1](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/1) | [`2026-12-01-1153-3a2495d.md`](./docs/features/F1-fundacao-contas/reports/2026-12-01-1153-3a2495d.md) (o anterior, reprovado no C-07, segue no histórico) |
-| F2 Eventos do organizador | W2 | [#2](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/2) | [`2026-12-01-1207-0bf9951.md`](./docs/features/F2-eventos/reports/2026-12-01-1207-0bf9951.md) |
+| F2 Eventos do organizador | W2 | [#2](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/2), [#13](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/13) | [`2026-12-01-1658-7a351e1.md`](./docs/features/F2-eventos/reports/2026-12-01-1658-7a351e1.md) (reavaliada depois da troca de texto do erro `event_cancelled`) |
 | F3 Vitrine, compra e gateway | W3 | [#3](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/3) | [`2026-12-01-1224-fbf3b70.md`](./docs/features/F3-vitrine-compra/reports/2026-12-01-1224-fbf3b70.md) |
 | F4 API de parceiros | W4 (paralela) | [#6](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/6) | [`2026-12-01-1414-a1e537c.md`](./docs/features/F4-api-parceiros/reports/2026-12-01-1414-a1e537c.md) |
-| F5 Check-in | W4 (paralela) | [#5](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5) | [`2026-12-01-1315-6310750.md`](./docs/features/F5-check-in/reports/2026-12-01-1315-6310750.md) |
+| F5 Check-in | W4 (paralela) | [#5](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5), [#13](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/13) | [`2026-12-01-1700-7a351e1.md`](./docs/features/F5-check-in/reports/2026-12-01-1700-7a351e1.md) (AC-F5-08: aprovada depois de 4 reprovações, ver spec 2.4–2.5) |
 | F7 Painel | W5 | [#9](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/9) | [`2026-12-01-1430-a50d192.md`](./docs/features/F7-painel/reports/2026-12-01-1430-a50d192.md) |
 | F6 Cancelamento | W6 | [#10](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/10) | [`2026-12-01-1450-aaa4cbf.md`](./docs/features/F6-cancelamento/reports/2026-12-01-1450-aaa4cbf.md) |
 

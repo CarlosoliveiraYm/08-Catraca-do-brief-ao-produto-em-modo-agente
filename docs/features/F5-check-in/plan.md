@@ -10,3 +10,4 @@ Branch `feat/F5-check-in`, no worktree `.worktrees/F5`. Ambiente próprio:
 3. Seção `#checkin` (formulário e resultado) e o repasse de `checkin`/`code` em `page.tsx`. **Commit.**
 4. Verificação manual com `curl` no ambiente `catraca-f5` (porta 3005), seguindo o contrato. `./scripts/gates.sh` verde.
 5. `state.json`: F5 → `in_evaluation`, com a branch preenchida. **Commit e `git push -u origin feat/F5-check-in`.** Não abra PR e não avalie: isso é com a sessão orquestradora.
+6. **Correção pós-entrega (AC-F5-08):** migration `002_checkin_attempts.sql`, `src/lib/checkin/attempts.ts`, handler gravando a tentativa e redirecionando com `attempt`, seção exibindo só a tentativa do servidor, mais testes. Nova avaliação independente e novo Fluxo do avaliador na `main`.

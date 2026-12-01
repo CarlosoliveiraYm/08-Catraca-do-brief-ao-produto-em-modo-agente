@@ -9,7 +9,7 @@ SDD (Spec-Driven Development). Leia este arquivo inteiro antes de qualquer açã
 |---|---|---|
 | Subir tudo (migrations + seed) | `./scripts/up.sh` | `WEB=http://localhost:3000`, healthy |
 | Derrubar tudo | `./scripts/down.sh` (`--volumes` apaga o banco) | nenhuma porta, nenhum container `catraca-*` |
-| Gates (typecheck + lint + testes) | `./scripts/gates.sh` | termina com `GATES: OK` e código 0 |
+| Gates (typecheck + lint + testes + build de produção) | `./scripts/gates.sh` | termina com `GATES: OK` e código 0 |
 | Um teste específico | `./scripts/gates.sh npx vitest run tests/<arquivo>` | — |
 | Logs do app | `docker compose logs -f app` | — |
 | SQL no banco do ambiente | `docker compose exec db psql -U catraca -d catraca` | — |
@@ -28,7 +28,8 @@ Sem essas variáveis, o padrão é o projeto `catraca` na porta 3000, que é o q
 
 | Artefato | Caminho |
 |---|---|
-| Brief da fundadora (R01–R13 e Fluxo do avaliador) | `Desafio.md` |
+| Regras do brief (R01–R13), rastreadas em critérios | `docs/prd.md` |
+| Contrato fixo da API de parceiros | `docs/features/F4-api-parceiros/spec.md` |
 | PRD: features, Provides/Consumes, grafo, waves e critérios | `docs/prd.md` |
 | Pasta de cada feature: `spec.md`, `plan.md`, `contract.md` e `reports/` | `docs/features/F<n>-<nome>/` |
 | Estado do projeto (status e último relatório) | `state.json` |
@@ -62,8 +63,9 @@ assíncrona do gateway · Vitest · Docker Compose.
 - **INV-4 (R13):** toda rota em `/organizer/*` usa `getOwnedEvent`, e evento de outro organizador responde 404 sem dado.
 - A vitrine e a API usam **o mesmo** serviço de compra (`F3.purchase`). Nada de regra duplicada por canal.
 - Mensagens e rótulos da UI são **exatamente** os do brief (ex.: `Ingressos esgotados`, `Entrada liberada`).
+- Nenhuma outra mensagem da UI pode **conter** uma das cinco mensagens do check-in (R10). Ex.: um erro dizendo "Evento cancelado não pode…" contém `Evento cancelado` e quebra o AC-F5-08. O teste `tests/unit/messages-guard.test.ts` verifica isso.
 - Texto que mistura rótulo e valor (ex.: `Vagas disponíveis: 2`, `Receita R$ 350,00`) é renderizado como **uma string única** (template literal). No JSX, `Rótulo: {n}` vira `Rótulo: <!-- -->2` no HTML e quebra as verificações textuais.
-- O contrato da API de parceiros é fixo (`Desafio.md` → "API de parceiros"). Não mude campos nem códigos.
+- O contrato da API de parceiros é fixo (`docs/features/F4-api-parceiros/spec.md`, seção 2). Não mude campos nem códigos.
 
 ### Ambiente
 - O modo padrão é o gateway simulado com `GATEWAY_DELAY_SCALE=1` (os tempos reais do brief). Só os gates usam escala menor.

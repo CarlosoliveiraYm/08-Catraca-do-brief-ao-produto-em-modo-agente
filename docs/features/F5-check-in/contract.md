@@ -85,9 +85,17 @@ Com `C7=$(buyc $E 4000000000000001); sleep 5` (confirmado, ainda sem check-in):
 3. Visitante: `checkin /dev/null $E $C7` → `303` para `/login…`.
 4. Depois dos três casos, `chk $C7` → `NULL`. Por fim, `checkin a.jar $E $C7` → `Entrada liberada`.
 
+### C-10 — A mensagem não pode ser forjada pela URL (AC-F5-08)
+1. `C8=$(buyc $E 4000000000000001); sleep 5; R=$(checkin a.jar $E $C8)`. O redirect contém `checkin=ok` e `attempt=<uuid>`. A página do redirect mostra `Entrada liberada`, o código `$C8` e `registrado às`.
+2. Endereço forjado, sem tentativa: `show a.jar "$WEB/organizer/events/$E?checkin=ok&code=FORJADO1"` **não** contém nenhuma das cinco mensagens.
+3. Resultado trocado na URL: pegue o `attempt` do passo 1 e abra `…/organizer/events/$E?checkin=invalid&attempt=<uuid>`. A página mostra `Entrada liberada`, o resultado **gravado**, e **não** `Ingresso inválido para este evento`.
+4. Tentativa reaproveitada em outro evento: `show a.jar "$WEB/organizer/events/$E2?attempt=<uuid do passo 1>"`, com `$E2` do C-04, **não** contém nenhuma das cinco mensagens.
+5. UUID inexistente ou malformado (`?attempt=00000000-0000-0000-0000-000000000000` e `?attempt=xyz`): a página responde `200`, sem nenhuma das cinco mensagens.
+6. `DB "select result, code from checkin_attempts where id='<uuid do passo 1>'"` → `ok|$C8`.
+
 ### C-08 — Testes da F5 nos gates
 `./scripts/gates.sh npx vitest run tests/checkin --reporter=verbose` → código 0. A saída aprova
-testes cujos nomes contêm `AC-F5-01` a `AC-F5-07`. O avaliador **lê** `tests/checkin/` e confirma
+testes cujos nomes contêm `AC-F5-01` a `AC-F5-08`. O avaliador **lê** `tests/checkin/` e confirma
 que o teste de concorrência dispara check-ins simultâneos do mesmo código e exige exatamente um
 `ok`.
 
@@ -105,6 +113,7 @@ que o teste de concorrência dispara check-ins simultâneos do mesmo código e e
 | AC-F5-05 (R10) | C-01, C-08 |
 | AC-F5-06 (R10) | C-05, C-06, C-08 |
 | AC-F5-07 (R13) | C-07, C-08 |
+| AC-F5-08 (R10, R13) | C-10, C-08 |
 | XC-F2-F5-01 (R04, R13) | C-01, C-07 |
 | XC-F3-F5-01 (R09, R10) | C-01, C-03, C-04 |
 

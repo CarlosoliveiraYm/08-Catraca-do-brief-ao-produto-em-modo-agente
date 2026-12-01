@@ -102,7 +102,7 @@ O HTML de `curl -s -b a.jar $WEB/organizer/events/$E2` contém:
 
 ### C-10 — Evento cancelado não é editado nem publicado (spec 2.2, preparação para F6)
 1. `E4=$(create a.jar "Evento C10" 2 100 | idof); DB "update events set status='cancelled', cancelled_at=now() where id='$E4'"`.
-2. `edit a.jar $E4 "Mudou" 9 100` → `303 …?error=event_cancelled`, a página contém `Evento cancelado não pode ser editado nem publicado`, e o nome continua `Evento C10`.
+2. `edit a.jar $E4 "Mudou" 9 100` → `303 …?error=event_cancelled`, a página contém `Este evento está cancelado e não pode ser editado nem publicado` _(texto alterado depois da avaliação original da F2: ver spec, seção 4)_, e o nome continua `Evento C10`.
 3. `publish a.jar $E4` → `303 …?error=event_cancelled`, e o status continua `cancelled`.
 4. A página de `$E4` contém `Cancelado` e **não** contém `action="/api/organizer/events/$E4"`, ou seja, não tem formulário de edição.
 

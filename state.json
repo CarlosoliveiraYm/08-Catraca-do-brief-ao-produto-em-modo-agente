@@ -75,9 +75,9 @@
       "dir": "docs/features/F2-eventos",
       "wave": "W2",
       "status": "done",
-      "branch": "feat/F2-eventos",
-      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/2",
-      "latestReport": "docs/features/F2-eventos/reports/2026-12-01-1207-0bf9951.md"
+      "branch": "fix/F5-resultado-servidor",
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/13",
+      "latestReport": "docs/features/F2-eventos/reports/2026-12-01-1658-7a351e1.md"
     },
     "F3": {
       "name": "Vitrine, compra e gateway",
@@ -102,9 +102,9 @@
       "dir": "docs/features/F5-check-in",
       "wave": "W4",
       "status": "done",
-      "branch": "feat/F5-check-in",
-      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5",
-      "latestReport": "docs/features/F5-check-in/reports/2026-12-01-1315-6310750.md"
+      "branch": "fix/F5-resultado-servidor",
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/13",
+      "latestReport": "docs/features/F5-check-in/reports/2026-12-01-1700-7a351e1.md"
     },
     "F7": {
       "name": "Painel",
