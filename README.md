@@ -55,7 +55,7 @@ do cartão: `0001` aprova, `0002` recusa, `0003` aprova lento, `0004` recusa len
 | Porta de entrada dos agentes | [`AGENTS.md`](./AGENTS.md) (o [`CLAUDE.md`](./CLAUDE.md) aponta para ele) |
 | Protocolo de avaliação | [`docs/evaluation.md`](./docs/evaluation.md) |
 | Wave paralela W4 (processo e prova) | [`docs/waves/W4.md`](./docs/waves/W4.md) |
-| **Fluxo do avaliador** (passos 1–18, clone limpo da `main`, agente independente) | [`docs/fluxo-avaliador/2026-12-01-1500-51b3d69.md`](./docs/fluxo-avaliador/2026-12-01-1500-51b3d69.md): **APROVADO** |
+| **Fluxo do avaliador** (passos 1–18, clone limpo da `main`, agente independente) | [`docs/fluxo-avaliador/2026-12-01-1709-0faba59.md`](./docs/fluxo-avaliador/2026-12-01-1709-0faba59.md): **APROVADO** na `main` final. A execução anterior, [`…1500-51b3d69.md`](./docs/fluxo-avaliador/2026-12-01-1500-51b3d69.md), é anterior à correção do AC-F5-08. |
 
 Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/` (relatórios imutáveis).
 
