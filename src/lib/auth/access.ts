@@ -23,3 +23,10 @@ export function homeFor(role: Role): string {
 export function loginUrl(nextPath: string): string {
   return `/login?next=${encodeURIComponent(nextPath)}`;
 }
+
+/** Destino do login inválido (C-07): só o código de erro e, se houver, o `next` seguro. */
+export function loginFailureUrl(next: string | null): string {
+  const qs = new URLSearchParams({ error: "invalid_credentials" });
+  if (next) qs.set("next", next);
+  return `/login?${qs.toString()}`;
+}

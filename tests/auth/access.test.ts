@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accessDecision, homeFor, loginUrl, safeNext } from "@/lib/auth/access";
+import { accessDecision, homeFor, loginFailureUrl, loginUrl, safeNext } from "@/lib/auth/access";
 
 describe("accessDecision (R13 / AC-F1-07)", () => {
   it.each([
@@ -36,5 +36,14 @@ describe("destinos padrão", () => {
   });
   it("loginUrl codifica o next", () => {
     expect(loginUrl("/organizer/events/evt_1")).toBe("/login?next=%2Forganizer%2Fevents%2Fevt_1");
+  });
+});
+
+describe("loginFailureUrl (C-07)", () => {
+  it("sem next: exatamente /login?error=invalid_credentials (não ecoa o e-mail)", () => {
+    expect(loginFailureUrl(null)).toBe("/login?error=invalid_credentials");
+  });
+  it("com next seguro: preserva o next", () => {
+    expect(loginFailureUrl("/organizer/events")).toBe("/login?error=invalid_credentials&next=%2Forganizer%2Fevents");
   });
 });

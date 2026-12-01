@@ -5,7 +5,7 @@ import { authErrorMessage } from "@/lib/auth/validation";
 type Props = { searchParams: Promise<Record<string, string | undefined>> };
 
 export default async function LoginPage({ searchParams }: Props) {
-  const { error, email = "", next } = await searchParams;
+  const { error, next } = await searchParams;
   const message = authErrorMessage(error);
   const safe = safeNext(next);
   return (
@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: Props) {
         {safe && <input type="hidden" name="next" value={safe} />}
         <label>
           E-mail
-          <input name="email" type="email" defaultValue={email} required style={{ display: "block", width: "100%" }} />
+          <input name="email" type="email" required style={{ display: "block", width: "100%" }} />
         </label>
         <label>
           Senha
