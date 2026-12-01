@@ -66,7 +66,7 @@ premissa P1, um rascunho também pode ser cancelado.
 |---|---|
 | `/` | vitrine (eventos à venda) |
 | `/events/{id}` | página pública do evento, com a compra ou "Ingressos esgotados" |
-| `/signup`, `/login`, `POST /logout` | contas |
+| `/signup`, `/login` (páginas); `POST /api/auth/{signup,login,logout}` | contas |
 | `/me/tickets` | "Meus ingressos" |
 | `/organizer/events` | lista dos eventos do organizador |
 | `/organizer/events/new` | criação de evento |
@@ -97,7 +97,7 @@ IDs: `evt_` + 10 caracteres, `tkt_` + 10 caracteres e `usr_` + 10 caracteres (ba
 - `F1.schema`: migrations com as tabelas `users`, `sessions`, `events` e `tickets` (o modelo completo, incluindo `tickets.price_cents`, `tickets.checked_in_at` e os status das seções 2 e 3).
 - `F1.auth`: `getCurrentUser()`, `requireParticipant()`, `requireOrganizer()`, sessão por cookie httpOnly.
 - `F1.seed`: organizador A, organizador B e participante (idempotente, roda a cada subida).
-- `F1.ui`: layout com navegação, `/signup`, `/login` e `POST /logout`.
+- `F1.ui`: layout com navegação, `/signup`, `/login` e `POST /api/auth/logout`.
 
 **Consome:** nada.
 
