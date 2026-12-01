@@ -9,7 +9,7 @@ export const EVENT_ERRORS = {
   invalid_capacity: "A lotação precisa ser um número inteiro maior ou igual a 1",
   invalid_price: "O preço precisa ser maior que zero",
   capacity_below_occupied: "A lotação não pode ser menor que as vagas ocupadas",
-  event_cancelled: "Evento cancelado não pode ser editado nem publicado",
+  event_cancelled: "Este evento está cancelado e não pode ser editado nem publicado",
   confirm_required: "Confirme o cancelamento marcando a caixa",
 } as const;
 
