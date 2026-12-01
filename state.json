@@ -101,10 +101,10 @@
       "name": "Check-in",
       "dir": "docs/features/F5-check-in",
       "wave": "W4",
-      "status": "in_evaluation",
+      "status": "needs_fix",
       "branch": "fix/F5-resultado-servidor",
       "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5",
-      "latestReport": "docs/features/F5-check-in/reports/2026-12-01-1315-6310750.md"
+      "latestReport": "docs/features/F5-check-in/reports/2026-12-01-1621-c06385c.md"
     },
     "F7": {
       "name": "Painel",
