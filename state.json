@@ -74,8 +74,8 @@
       "name": "Eventos do organizador",
       "dir": "docs/features/F2-eventos",
       "wave": "W2",
-      "status": "planned",
-      "branch": null,
+      "status": "in_evaluation",
+      "branch": "feat/F2-eventos",
       "pr": null,
       "latestReport": null
     },
