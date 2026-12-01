@@ -20,7 +20,7 @@ describe("GET /api/partner/tickets/{id}", () => {
     const ev = await insertEvent({ status: "published" });
     const t = await insertTicket(ev, "confirmed");
     for (const id of [t, "tkt_qualquer"]) {
-      for (const headers of [{}, { "X-Api-Key": "" }, { "X-Api-Key": "errada" }]) {
+      for (const headers of [{}, { "X-Api-Key": "" }, { "X-Api-Key": "errada" }] as Record<string, string>[]) {
         const res = await getTicket(id, headers);
         expect(res.status).toBe(401);
         expect(await res.json()).toEqual({ error: "unauthorized" });

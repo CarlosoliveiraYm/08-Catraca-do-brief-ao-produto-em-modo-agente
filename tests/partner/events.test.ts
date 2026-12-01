@@ -14,7 +14,7 @@ describe("GET /api/partner/events", () => {
   afterAll(teardownAll);
 
   it("AC-F4-01 sem chave, chave vazia ou errada -> 401 {error:unauthorized}", async () => {
-    for (const headers of [{}, { "X-Api-Key": "" }, { "X-Api-Key": "errada" }]) {
+    for (const headers of [{}, { "X-Api-Key": "" }, { "X-Api-Key": "errada" }] as Record<string, string>[]) {
       const res = await list(headers);
       expect(res.status).toBe(401);
       expect(await res.json()).toEqual({ error: "unauthorized" });

@@ -32,7 +32,7 @@ describe("POST /api/partner/events/{id}/purchases", () => {
   it("AC-F4-01 sem chave, chave vazia ou errada -> 401, mesmo para evento inexistente, sem criar ingresso", async () => {
     const ev = await insertEvent({ status: "published" });
     for (const id of [ev, "evt_qualquer"]) {
-      for (const headers of [{}, { "X-Api-Key": "" }, { "X-Api-Key": "errada" }]) {
+      for (const headers of [{}, { "X-Api-Key": "" }, { "X-Api-Key": "errada" }] as Record<string, string>[]) {
         await expectError(await buy(id, card(OK_CARD), headers), 401, "unauthorized");
       }
     }
