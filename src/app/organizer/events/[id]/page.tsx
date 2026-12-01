@@ -21,7 +21,7 @@ export default async function ManageEventPage({ params, searchParams }: Props) {
   const { id } = await params;
   const user = await requireOrganizer(`/organizer/events/${encodeURIComponent(id)}`);
   const event = await getOwnedEventOr404(user, id);
-  const { error, ok } = await searchParams;
+  const { error, ok, checkin, code } = await searchParams;
   const occupied = await occupiedSeats(getPool(), event.id);
   const errorMessage = eventErrorMessage(error, occupied);
   const okMessage = ok && ok in EVENT_OK ? EVENT_OK[ok as keyof typeof EVENT_OK] : null;
@@ -77,7 +77,7 @@ export default async function ManageEventPage({ params, searchParams }: Props) {
         </>
       )}
 
-      <CheckinSection event={event} />
+      <CheckinSection event={event} result={checkin} code={code} />
       <PainelSection event={event} />
       <CancelamentoSection event={event} />
     </section>
