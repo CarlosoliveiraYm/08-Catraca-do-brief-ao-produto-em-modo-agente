@@ -110,10 +110,10 @@
       "name": "Painel",
       "dir": "docs/features/F7-painel",
       "wave": "W5",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F7-painel",
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/9",
+      "latestReport": "docs/features/F7-painel/reports/2026-12-01-1430-a50d192.md"
     },
     "F6": {
       "name": "Cancelamento",
