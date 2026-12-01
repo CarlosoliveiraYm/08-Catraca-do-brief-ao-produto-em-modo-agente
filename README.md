@@ -54,6 +54,7 @@ do cartão: `0001` aprova, `0002` recusa, `0003` aprova lento, `0004` recusa len
 | Porta de entrada dos agentes | [`AGENTS.md`](./AGENTS.md) (o [`CLAUDE.md`](./CLAUDE.md) aponta para ele) |
 | Protocolo de avaliação | [`docs/evaluation.md`](./docs/evaluation.md) |
 | Wave paralela W4 (processo e prova) | [`docs/waves/W4.md`](./docs/waves/W4.md) |
+| **Fluxo do avaliador** (passos 1–18, clone limpo da `main`, agente independente) | [`docs/fluxo-avaliador/2026-12-01-1500-51b3d69.md`](./docs/fluxo-avaliador/2026-12-01-1500-51b3d69.md): **APROVADO** |
 
 Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/` (relatórios imutáveis).
 

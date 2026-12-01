@@ -3,12 +3,12 @@ Desafio referente ao módulo Desenvolvimento em modo agente.
 Catraca: do brief ao produto em modo agente
 Desafio referente ao módulo Desenvolvimento em modo agente.
 
-A Catraca vende ingressos para eventos pequenos: shows em bar, workshops, meetups. A fundadora descreveu o produto em uma página e o time decidiu construir o MVP em modo agente. A primeira tentativa foi rápida e enganosa. Cada feature saiu redonda na própria sessão: a compra funcionava, o check-in funcionava, o cancelamento funcionava. Juntas, não. Evento cancelado continuava deixando gente entrar, o painel somava estorno como receita e, num pico de vendas, um show de 100 lugares vendeu 112 ingressos. Cada agente jurava que a sua parte estava pronta, e estava, sozinha.
+A Catraca vende ingressos para eventos pequenos: shows em bar, workshops, meetups. A fundadora descreveu o produto em uma página e o time decidiu construir o MVP em modo agente. A primeira tentativa foi rápida e enganosa. Cada feature saiu redonda na própria sessão: a compra funcionava, o check-in funcionava, o cancelamento funcionava. Juntas, não. Evento cancelado continuava deixando gente entrar, o painel somava estorno como receita e, num pico de vendas, um show de 100 lugares vendeu 112 ingressos. Cada agente jurava que a sua parte estava pronta, e estav`a, sozinha.
 
-O código da primeira tentativa foi descartado. Você começa do zero, só com o brief, e entrega o MVP construído por agentes, com especificações que se conectam e com cada feature aprovada por um avaliador que não foi quem a implementou. A tensão do desafio está toda aí: features que funcionam sozinhas e quebram quando se encontram, e agentes que dão o próprio trabalho como pronto.
+O código da primeira tentativa foi descartado. Você começa do zero, só com o brief, e entrega o MVP construído por agentes, com especificações que se conectam e com cada feature aprovada por um a`valiador que não foi quem a implementou. A tensão do desafio está toda aí: features que funcionam sozinhas e quebram quando se encontram, e agentes que dão o próprio trabalho como pronto.
 
 Objetivo
-Entregar, em um repositório público no GitHub:
+Entregar, em um repos`itório público no GitHub:
 
 o produto Catraca funcionando conforme o brief e subindo com um único comando;
 o PRD, com features, dependências, waves e critérios de aceite, inclusive os que atravessam features;
@@ -25,7 +25,7 @@ Esta seção é o brief da fundadora. Tudo que o avaliador testa no produto est�
 
 Quem usa
 Visitante: sem login, vê a vitrine de eventos.
-Participante: cria a própria conta (nome, e-mail e senha), entra, sai, compra ingressos e vê os próprios ingressos.
+Participante: cria a própria conta (nome, e-mail e senha), entra, sai, comp`ra ingressos e vê os próprios ingressos.
 Organizador: não se cadastra pelo produto; as contas de organizador vêm da seed. Cria e opera os próprios eventos.
 Parceiro: sistema externo que vende ingressos pela API de parceiros, autenticado por uma chave.
 Status do ingresso
