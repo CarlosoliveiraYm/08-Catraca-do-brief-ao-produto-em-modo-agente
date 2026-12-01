@@ -41,7 +41,7 @@ conforme `docs/evaluation.md`.
 ### C-01 — Criar evento: nasce rascunho, com página de gestão própria (AC-F2-01, AC-F2-03, AC-F2-04, XC-F1-F2-01)
 1. `R=$(create a.jar "Evento C01" 2 "100,00"); echo "$R"; E1=$(echo "$R" | idof)` → `303` para `…/organizer/events/evt_…?ok=created`.
 2. `DB "select status, capacity, price_cents, organizer_id from events where id='$E1'"` → `draft|2|10000|usr_orga000001`.
-3. `curl -s -b a.jar $WEB/organizer/events/$E1` → `200`, e o HTML contém `Evento C01`, `Rascunho` e `Evento criado`.
+3. `curl -s -b a.jar "$(echo "$R" | cut -d' ' -f2)"` (o endereço do redirect, com `?ok=created`) → `200`, e o HTML contém `Evento C01`, `Rascunho` e `Evento criado`.
 4. `curl -s -b a.jar $WEB/organizer/events` contém `Evento C01` e um link para `/organizer/events/$E1`.
 
 ### C-02 — Dados inválidos são rejeitados, com mensagem (AC-F2-01)
@@ -64,7 +64,7 @@ nesse endereço contém o texto, e `DB "select count(*) from events"` não muda.
 
 ### C-04 — Publicar (AC-F2-03, AC-F2-04)
 1. `publish a.jar $E1` → `303` para `…/$E1?ok=published`. Em seguida, `DB "select status from events where id='$E1'"` → `published`.
-2. A página de `$E1` contém `Publicado` e `Evento publicado`, e **não** contém `/api/organizer/events/$E1/publish`, ou seja, não tem mais o botão de publicar.
+2. `curl -s -b a.jar "$WEB/organizer/events/$E1?ok=published"` (o endereço do redirect) contém `Publicado` e `Evento publicado`, e **não** contém `/api/organizer/events/$E1/publish`, ou seja, não tem mais o botão de publicar.
 3. `publish a.jar $E1` de novo → `303` sem `error=`, e o status continua `published`.
 
 ### C-05 — Lotação versus vagas ocupadas (AC-F2-06)
