@@ -3,8 +3,8 @@
 Venda de ingressos para eventos pequenos (shows em bar, workshops, meetups), construída por agentes
 em modo SDD a partir do brief em [`Desafio.md`](./Desafio.md).
 
-> **Estado:** harness e PRD prontos. As features estão sendo implementadas por waves; veja o
-> [`state.json`](./state.json).
+> **Estado:** as 7 features (F1–F7) estão concluídas, avaliadas de forma independente e mergeadas
+> na `main`, conforme o [`state.json`](./state.json). Gates: 151 testes automatizados.
 
 ## Como rodar
 
@@ -57,6 +57,16 @@ do cartão: `0001` aprova, `0002` recusa, `0003` aprova lento, `0004` recusa len
 
 Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/` (relatórios imutáveis).
 
+| Feature | Wave | PR | Relatório mais recente |
+|---|---|---|---|
+| F1 Fundação e contas | W1 | [#1](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/1) | [`2026-12-01-1153-3a2495d.md`](./docs/features/F1-fundacao-contas/reports/2026-12-01-1153-3a2495d.md) (o anterior, reprovado no C-07, segue no histórico) |
+| F2 Eventos do organizador | W2 | [#2](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/2) | [`2026-12-01-1207-0bf9951.md`](./docs/features/F2-eventos/reports/2026-12-01-1207-0bf9951.md) |
+| F3 Vitrine, compra e gateway | W3 | [#3](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/3) | [`2026-12-01-1224-fbf3b70.md`](./docs/features/F3-vitrine-compra/reports/2026-12-01-1224-fbf3b70.md) |
+| F4 API de parceiros | W4 (paralela) | [#6](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/6) | [`2026-12-01-1414-a1e537c.md`](./docs/features/F4-api-parceiros/reports/2026-12-01-1414-a1e537c.md) |
+| F5 Check-in | W4 (paralela) | [#5](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5) | [`2026-12-01-1315-6310750.md`](./docs/features/F5-check-in/reports/2026-12-01-1315-6310750.md) |
+| F7 Painel | W5 | [#9](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/9) | [`2026-12-01-1430-a50d192.md`](./docs/features/F7-painel/reports/2026-12-01-1430-a50d192.md) |
+| F6 Cancelamento | W6 | [#10](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/10) | [`2026-12-01-1450-aaa4cbf.md`](./docs/features/F6-cancelamento/reports/2026-12-01-1450-aaa4cbf.md) |
+
 **PRs da wave paralela (W4: F4 ∥ F5):**
 - [PR #5 — F5 Check-in](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/5): primeiro commit 15:54:09Z, último 16:28:31Z
 - [PR #6 — F4 API de parceiros](https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/6): primeiro commit 16:28:14Z, último 16:37:26Z
@@ -74,7 +84,21 @@ O processo (worktrees e tmux com duas sessões do Claude Code), a prova dos hor�
   - O worker roda no processo do Next (`src/instrumentation.ts`), com polling de 0,5 s. Ele aplica o resultado com `UPDATE … WHERE status = 'pending'`, o que é idempotente e faz uma resposta tardia não alterar ingresso cancelado ou estornado (R11).
   - Os atrasos ficam no início das faixas do brief (2–4 s e 30–38 s), para que o polling não estoure a janela.
   - O atraso é escalável por `GATEWAY_DELAY_SCALE`: 1 no modo padrão, 0,01 só nos gates.
-- **Avaliação isolada:** cada feature é avaliada por um subagente Claude Code novo, de contexto vazio, que recebe só o commit e o contrato e grava um relatório novo e imutável. Veja [`docs/evaluation.md`](./docs/evaluation.md).
+- **Cancelamento (R11) sem furo:** `cancelEvent` (`src/lib/events/cancel.ts`) trava o evento com o **mesmo** `lockEvent` da compra. Na mesma transação, o evento vira `cancelled`, os confirmados viram `refunded` e os pendentes viram `cancelled`, de forma síncrona, bem dentro dos 10 s. As outras features reagem ao **estado** e não precisaram mudar:
+  - vitrine e API só listam `published`;
+  - a compra recusa evento que não está publicado, sob o lock;
+  - o check-in lê o status do evento;
+  - o painel é derivado dos ingressos;
+  - a resposta tardia do gateway só altera ingresso `pending`.
+
+  **Prova de mutação:** sem o lock e com a ordem das instruções invertida, o teste de concorrência AC-F6-03 encontra 9 ingressos `pending` sobrevivendo num evento cancelado, que é o bug da primeira tentativa.
+- **Painel sem contadores (R12):** os seis números saem de uma única consulta agregada sobre o estado atual dos ingressos. A receita soma o `price_cents` gravado em cada compra, só dos confirmados. Estorno nunca é receita.
+- **Avaliação isolada:**
+  - **Quem avalia:** cada feature é avaliada por um **subagente Claude Code novo, de contexto vazio**, disparado pela sessão orquestradora. Ele recebe só o commit, o caminho do contrato e o protocolo ([`docs/evaluation.md`](./docs/evaluation.md)), sem resumo nem opinião do implementador.
+  - **Como avalia:** trabalha num clone limpo do commit, roda cada item do contrato com evidência literal e grava um relatório **novo**, com data, commit, ferramenta, modelo e veredito por item. O relatório é commitado sem alteração e nunca é editado. Uma reavaliação gera outro arquivo.
+  - **Ciclo de reprovação:** a F1 foi reprovada no C-07, corrigida e reavaliada por um avaliador novo.
+  - **Contratos:** quando a checagem do implementador mostrou um erro *do contrato*, ele foi corrigido **antes** da avaliação, em commit separado e explicado. Isso aconteceu na F2, na F3 e na F7, sempre sem afrouxar critério.
+  - **Na W4:** as duas features foram implementadas por sessões independentes no tmux.
 
 ## Regras de entrega
 - Um projeto por repositório, com tudo na branch `main`.
