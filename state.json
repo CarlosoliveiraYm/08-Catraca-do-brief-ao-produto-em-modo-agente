@@ -92,10 +92,10 @@
       "name": "API de parceiros",
       "dir": "docs/features/F4-api-parceiros",
       "wave": "W4",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F4-api-parceiros",
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/6",
+      "latestReport": "docs/features/F4-api-parceiros/reports/2026-12-01-1335-a1e537c.md"
     },
     "F5": {
       "name": "Check-in",
