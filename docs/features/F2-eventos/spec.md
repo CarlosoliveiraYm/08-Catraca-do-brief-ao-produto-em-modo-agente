@@ -78,7 +78,7 @@ As páginas são Server Components com `<form method="post">`. Os handlers respo
 | `invalid_capacity` | A lotação precisa ser um número inteiro maior ou igual a 1 |
 | `invalid_price` | O preço precisa ser maior que zero |
 | `capacity_below_occupied` | A lotação não pode ser menor que as vagas ocupadas (N), onde N é recalculado na página |
-| `event_cancelled` | Evento cancelado não pode ser editado nem publicado |
+| `event_cancelled` | Este evento está cancelado e não pode ser editado nem publicado |
 | `ok=created` / `ok=updated` / `ok=published` | Evento criado / Evento atualizado / Evento publicado |
 
 ### 2.5 Página de gestão: contrato com F5, F6 e F7
@@ -92,3 +92,12 @@ As páginas são Server Components com `<form method="post">`. Os handlers respo
 ## 3. Riscos
 - Há uma corrida entre a redução de lotação e uma compra. Ela fica resolvida pelo lock compartilhado, e a prova completa vem na F3 (XC-F2-F3-02).
 - Fuso: se o avaliador usar outro fuso no navegador, o horário exibido continua em `-03:00`. O brief deixa o fuso livre.
+
+## 4. Alteração pós-entrega
+O texto do erro `event_cancelled` era "Evento cancelado não pode ser editado nem publicado" e passou a
+ser "Este evento está cancelado e não pode ser editado nem publicado". O texto antigo **contém** a
+mensagem de check-in da R10 ("Evento cancelado"). Com isso, um endereço `?error=event_cancelled`
+fazia a página de gestão conter essa mensagem sem nenhuma tentativa de check-in, o que viola o
+AC-F5-08 (ver `docs/features/F5-check-in/reports/2026-12-01-1651-d0a74a4.md`). Agora as mensagens da
+interface fora do check-in não podem conter nenhuma das cinco mensagens da R10. Um teste de guarda
+nos gates verifica isso.

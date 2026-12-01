@@ -63,6 +63,7 @@ assíncrona do gateway · Vitest · Docker Compose.
 - **INV-4 (R13):** toda rota em `/organizer/*` usa `getOwnedEvent`, e evento de outro organizador responde 404 sem dado.
 - A vitrine e a API usam **o mesmo** serviço de compra (`F3.purchase`). Nada de regra duplicada por canal.
 - Mensagens e rótulos da UI são **exatamente** os do brief (ex.: `Ingressos esgotados`, `Entrada liberada`).
+- Nenhuma outra mensagem da UI pode **conter** uma das cinco mensagens do check-in (R10). Ex.: um erro dizendo "Evento cancelado não pode…" contém `Evento cancelado` e quebra o AC-F5-08. O teste `tests/unit/messages-guard.test.ts` verifica isso.
 - Texto que mistura rótulo e valor (ex.: `Vagas disponíveis: 2`, `Receita R$ 350,00`) é renderizado como **uma string única** (template literal). No JSX, `Rótulo: {n}` vira `Rótulo: <!-- -->2` no HTML e quebra as verificações textuais.
 - O contrato da API de parceiros é fixo (`docs/features/F4-api-parceiros/spec.md`, seção 2). Não mude campos nem códigos.
 
