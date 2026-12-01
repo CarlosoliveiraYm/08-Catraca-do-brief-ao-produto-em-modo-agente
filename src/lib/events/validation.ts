@@ -10,6 +10,7 @@ export const EVENT_ERRORS = {
   invalid_price: "O preço precisa ser maior que zero",
   capacity_below_occupied: "A lotação não pode ser menor que as vagas ocupadas",
   event_cancelled: "Evento cancelado não pode ser editado nem publicado",
+  confirm_required: "Confirme o cancelamento marcando a caixa",
 } as const;
 
 export type EventErrorCode = keyof typeof EVENT_ERRORS;
@@ -18,6 +19,7 @@ export const EVENT_OK = {
   created: "Evento criado",
   updated: "Evento atualizado",
   published: "Evento publicado",
+  cancelled: "Cancelamento realizado",
 } as const;
 
 export function eventErrorMessage(code: string | undefined, occupied?: number): string | null {

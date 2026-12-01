@@ -1,9 +1,10 @@
 import { seeOther, setSessionCookie } from "@/lib/auth/guards";
 import { createSession, registerParticipant } from "@/lib/auth/service";
 import { parseSignup } from "@/lib/auth/validation";
+import { readForm } from "@/lib/http/form";
 
 export async function POST(req: Request) {
-  const form = await req.formData();
+  const form = await readForm(req);
   const raw = { name: form.get("name"), email: form.get("email"), password: form.get("password") };
   // Campos extras (ex.: role=organizer) são ignorados: só existe cadastro de participante.
   const parsed = parseSignup(raw);
