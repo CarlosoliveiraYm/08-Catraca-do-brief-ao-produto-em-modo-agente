@@ -46,3 +46,20 @@ export function setSessionCookie(res: NextResponse, token: string): void {
 export function clearSessionCookie(res: NextResponse): void {
   res.cookies.set(SESSION_COOKIE, "", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 0 });
 }
+
+/** 404 sem nenhum dado (R13). */
+export function notFoundResponse(): NextResponse {
+  return new NextResponse("Not Found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
+
+/**
+ * Guard para route handlers da área de organizador (redirect()/notFound() são para páginas).
+ * Visitante -> 303 /login; participante -> 404; organizador -> { user }.
+ */
+export async function authorizeOrganizerRequest(): Promise<{ user: User } | { response: NextResponse }> {
+  const user = await getCurrentUser();
+  const decision = accessDecision(user, "organizer");
+  if (decision === "login") return { response: seeOther("/login") };
+  if (decision === "not_found") return { response: notFoundResponse() };
+  return { user: user as User };
+}
