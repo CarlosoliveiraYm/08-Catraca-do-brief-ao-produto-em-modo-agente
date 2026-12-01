@@ -74,10 +74,10 @@
       "name": "Eventos do organizador",
       "dir": "docs/features/F2-eventos",
       "wave": "W2",
-      "status": "in_evaluation",
+      "status": "done",
       "branch": "feat/F2-eventos",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/CarlosoliveiraYm/08-Catraca-do-brief-ao-produto-em-modo-agente/pull/2",
+      "latestReport": "docs/features/F2-eventos/reports/2026-12-01-1207-0bf9951.md"
     },
     "F3": {
       "name": "Vitrine, compra e gateway",
