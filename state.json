@@ -101,8 +101,8 @@
       "name": "Check-in",
       "dir": "docs/features/F5-check-in",
       "wave": "W4",
-      "status": "planned",
-      "branch": null,
+      "status": "in_evaluation",
+      "branch": "feat/F5-check-in",
       "pr": null,
       "latestReport": null
     },
