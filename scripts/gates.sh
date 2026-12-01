@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Gates do projeto: typecheck + lint + testes automatizados (unitários e de integração com Postgres).
+# Gates do projeto: typecheck + lint + testes automatizados (unitários e de integração com Postgres)
+# + build de produção do Next (o mesmo que a imagem do up.sh faz).
 # Roda tudo em containers efêmeros; não precisa de Node local e não mexe no ambiente do up.sh.
 set -uo pipefail
 cd "$(dirname "$0")/.."

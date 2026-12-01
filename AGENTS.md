@@ -9,7 +9,7 @@ SDD (Spec-Driven Development). Leia este arquivo inteiro antes de qualquer açã
 |---|---|---|
 | Subir tudo (migrations + seed) | `./scripts/up.sh` | `WEB=http://localhost:3000`, healthy |
 | Derrubar tudo | `./scripts/down.sh` (`--volumes` apaga o banco) | nenhuma porta, nenhum container `catraca-*` |
-| Gates (typecheck + lint + testes) | `./scripts/gates.sh` | termina com `GATES: OK` e código 0 |
+| Gates (typecheck + lint + testes + build de produção) | `./scripts/gates.sh` | termina com `GATES: OK` e código 0 |
 | Um teste específico | `./scripts/gates.sh npx vitest run tests/<arquivo>` | — |
 | Logs do app | `docker compose logs -f app` | — |
 | SQL no banco do ambiente | `docker compose exec db psql -U catraca -d catraca` | — |

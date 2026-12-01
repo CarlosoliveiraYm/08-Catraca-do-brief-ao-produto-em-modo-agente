@@ -15,7 +15,7 @@ tudo roda em container.
 |---|---|
 | Subir (build, migrations e seed) | `./scripts/up.sh` |
 | Derrubar | `./scripts/down.sh` (com `--volumes` apaga também o banco) |
-| Gates (typecheck, lint e testes) | `./scripts/gates.sh` |
+| Gates (typecheck, lint, testes e build de produção) | `./scripts/gates.sh` |
 
 A porta pode ser trocada com `WEB_PORT=8080 ./scripts/up.sh`.
 
